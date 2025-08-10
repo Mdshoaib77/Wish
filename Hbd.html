@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Tania</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Heart shape CSS */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 18px;
+      background: #f43f5e; /* rose-500 */
+      transform: rotate(-45deg);
+      animation: floatUp linear forwards;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 18px;
+      background: #f43f5e;
+      border-radius: 50%;
+    }
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotate(-45deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-150px) rotate(-45deg) scale(1.5);
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-r from-pink-200 via-purple-200 to-indigo-200 min-h-screen flex flex-col justify-center items-center overflow-hidden relative font-sans">
+
+  <div class="text-center px-6">
+    <h1 class="text-6xl md:text-8xl font-extrabold text-pink-600 drop-shadow-lg select-none animate-pulse">
+      Happy Birthday <span class="text-purple-700">Tania</span> 🎉
+    </h1>
+    <p class="mt-6 text-2xl md:text-3xl text-purple-700 font-semibold tracking-wide">
+      Wishing you unlimited love & happiness! ❤️
+    </p>
+  </div>
+
+  <!-- Container for hearts -->
+  <div id="hearts-container" class="absolute inset-0 pointer-events-none"></div>
+
+  <script>
+    const container = document.getElementById('hearts-container');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = window.innerHeight + 20 + 'px'; // start from bottom + extra 20px
+      heart.style.animationDuration = (3 + Math.random() * 2) + 's'; // 3-5 seconds float up
+      heart.style.opacity = Math.random() * 0.5 + 0.5; // random opacity between 0.5 and 1
+      container.appendChild(heart);
+
+      // Remove heart after animation ends
+      heart.addEventListener('animationend', () => {
+        heart.remove();
+      });
+    }
+
+    // Create a heart every 300ms
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
